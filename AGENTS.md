@@ -31,6 +31,7 @@ node scripts/check-ai-version.js    # 校验 AI 资料版本声明
 | `docs/` | vuepress 文档站源码，**不随包发布** |
 | `ai/skills/zheng-ui/` | 随包发布的对外 AI 资料：`SKILL.md` + `references/<组件>.md` |
 | `scripts/check-ai-version.js` | 发布前版本一致性校验 |
+| `mcp/` | 独立的 `zheng-ui-mcp` 包（MCP server），数据源为已安装 zheng-ui 的 `ai/` 目录 |
 | `README.md` | 面向使用者，会随 npm 包发布 |
 | `DEVELOPMENT.md` | 面向维护者，不随包发布 |
 
@@ -47,6 +48,7 @@ node scripts/check-ai-version.js    # 校验 AI 资料版本声明
 6. **不要发布**：未经用户明确要求，不执行 `npm publish`、不改 `version`、不改 `files`。
 7. **不要把在线文档 URL 写进 `ai/` 资料**：文档站暂无固定生产域名，资料必须自包含。
 8. **不要提交凭证**：项目 `.npmrc` 只含 `registry` 与 `shamefully-hoist`，token 属于用户级配置。
+9. **MCP 不内置文档副本**：`mcp/` 只在运行时读取已安装 `zheng-ui` 的 `ai/skills/zheng-ui/`，找不到就启动失败。改 `ai/` 资料不需要重新构建 mcp；改 `mcp/src` 后必须 `cd mcp && pnpm run build`。
 
 ## 验证
 
@@ -56,7 +58,7 @@ node scripts/check-ai-version.js    # 校验 AI 资料版本声明
 
 ## 已知问题（不要误判为本次改动引入的回归）
 
-- `pnpm run lint` 有与环境无关的历史错误（`z-carousel` 的 `no-console`、`z-datetimepicker` 解析错误与变量重复定义），不要顺手大改。
+- `vue` 声明在 `peerDependencies`，本地开发用的版本在 `devDependencies`；`vue-server-renderer` 由 overrides 固定为 2.6.14（`pnpm-workspace.yaml` 与 `package.json` 各一份），改 `vue` 版本时两处必须同步，改完要跑 `pnpm run docs:build` 验证。
 - `.gitlab-ci.yml` 的 `artifacts.paths` 指向 `public`，而 `docs:build` 实际输出 `docs/.vuepress/dist`，路径不匹配。
-- `vue` 写在 `dependencies` 而非 `peerDependencies`；`$toast` / `$modal` 挂在模块级 `Vue.prototype` 上，宿主存在两份 Vue 时会挂错实例。
+- `$toast` / `$modal` 挂在模块级 `Vue.prototype` 上，宿主存在两份 Vue 时会挂错实例。
 - `z-magnifying` 只是占位组件（模板里一句文本），仍被导出，靠文档与 AI 资料标注不可用；`z-messagebox.vue` 是空文件，未导出。

@@ -1,0 +1,39 @@
+{
+  "name": "zheng-ui-mcp",
+  "version": "0.1.0",
+  "private": false,
+  "description": "zheng-ui 的 MCP server：读取用户项目里已安装的 zheng-ui 自带的 AI 资料，提供组件真实 API 文档",
+  "type": "module",
+  "bin": {
+    "zheng-ui-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "test": "node test/smoke.mjs",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.25.0"
+  },
+  "peerDependencies": {
+    "zheng-ui": ">=0.1.9"
+  },
+  "peerDependenciesMeta": {
+    "zheng-ui": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0"
+  }
+}

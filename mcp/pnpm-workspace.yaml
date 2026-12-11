@@ -1,0 +1,8 @@
+# pnpm 12 只从 pnpm-workspace.yaml 读取配置（.npmrc 与 package.json 的 pnpm 字段不生效）
+# zheng-ui 是 peerDependency：只声明版本约束，不自动安装 —— 数据源由用户项目里已安装的 zheng-ui 提供，
+# 若自动安装会把 vuepress / node-sass 等整棵依赖树拖进 MCP 包
+autoInstallPeers: false
+
+# tsup 依赖 esbuild，需要执行其安装脚本以准备平台二进制
+allowBuilds:
+  esbuild: true
