@@ -3,6 +3,11 @@
 # vue-style-loader 等加载器，需要把依赖提升到顶层 node_modules
 shamefullyHoist: true
 
+# vuepress 0.14 依赖的 vue-server-renderer 范围是 ^2.5.16，会解析到 2.7.16，
+# 与本地开发用的 vue 2.6.14 版本不一致，文档站构建（docs:build）会直接报错
+overrides:
+  vue-server-renderer: 2.6.14
+
 # pnpm 12 默认不执行依赖的安装脚本，且 strictDepBuilds 默认为 true，未审核的脚本会导致安装报
 # ERR_PNPM_IGNORED_BUILDS。以下脚本本项目都不需要，统一显式拒绝：
 # @parcel/watcher（有预编译包时才需要源码编译）、yorkie（安装 git hooks）、其余仅打印提示信息

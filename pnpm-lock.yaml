@@ -181,41 +181,19 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  vue-server-renderer: 2.6.14
+
 importers:
 
   .:
-    dependencies:
+    devDependencies:
       '@vue/babel-helper-vue-jsx-merge-props':
         specifier: ^1.2.1
         version: 1.4.0
       '@vue/babel-preset-jsx':
         specifier: ^1.2.4
         version: 1.2.4(@babel/core@7.29.17(supports-color@6.1.0))(supports-color@6.1.0)
-      core-js:
-        specifier: ^2.6.9
-        version: 2.6.12
-      sass:
-        specifier: ^1.69.0
-        version: 1.109.0
-      sass-loader:
-        specifier: ^8.0.0
-        version: 8.0.2(sass@1.109.0)(webpack@4.46.0(supports-color@6.1.0))
-      style-loader:
-        specifier: ^1.0.0
-        version: 1.3.0(webpack@4.46.0(supports-color@6.1.0))
-      vue:
-        specifier: 2.6.14
-        version: 2.6.14
-      vue-class-component:
-        specifier: ^7.2.3
-        version: 7.2.6(vue@2.6.14)
-      vue-property-decorator:
-        specifier: ^9.1.2
-        version: 9.1.2(vue-class-component@7.2.6(vue@2.6.14))(vue@2.6.14)
-      vuepress:
-        specifier: 0.14.11
-        version: 0.14.11(hogan.js@3.0.2)(lodash@4.17.21)(supports-color@6.1.0)
-    devDependencies:
       '@vue/cli-plugin-babel':
         specifier: ^3.7.0
         version: 3.12.1(supports-color@6.1.0)
@@ -237,6 +215,9 @@ importers:
       cache-loader:
         specifier: 1.2.5
         version: 1.2.5(webpack@4.46.0(supports-color@6.1.0))
+      core-js:
+        specifier: ^2.6.9
+        version: 2.6.12
       cross-env:
         specifier: ^7.0.3
         version: 7.0.3
@@ -246,18 +227,39 @@ importers:
       eslint-plugin-vue:
         specifier: ^5.0.0
         version: 5.2.3(eslint@5.16.0(supports-color@6.1.0))(supports-color@6.1.0)
+      sass:
+        specifier: ^1.69.0
+        version: 1.109.0
+      sass-loader:
+        specifier: ^8.0.0
+        version: 8.0.2(sass@1.109.0)(webpack@4.46.0(supports-color@6.1.0))
+      style-loader:
+        specifier: ^1.0.0
+        version: 1.3.0(webpack@4.46.0(supports-color@6.1.0))
       ts-loader:
         specifier: 6.2.2
         version: 6.2.2(typescript@4.1.6)
       typescript:
         specifier: ~4.1.5
         version: 4.1.6
+      vue:
+        specifier: 2.6.14
+        version: 2.6.14
+      vue-class-component:
+        specifier: ^7.2.3
+        version: 7.2.6(vue@2.6.14)
       vue-highlight.js:
         specifier: ^3.1.0
         version: 3.1.0(highlight.js@9.18.5)(vue@2.6.14)
+      vue-property-decorator:
+        specifier: ^9.1.2
+        version: 9.1.2(vue-class-component@7.2.6(vue@2.6.14))(vue@2.6.14)
       vue-template-compiler:
         specifier: 2.6.14
         version: 2.6.14
+      vuepress:
+        specifier: 0.14.11
+        version: 0.14.11(hogan.js@3.0.2)(lodash@4.17.21)(supports-color@6.1.0)
       vuepress-plugin-typescript:
         specifier: ^0.3.1
         version: 0.3.1(typescript@4.1.6)(webpack@4.46.0(supports-color@6.1.0))
@@ -3628,9 +3630,6 @@ packages:
   hash-sum@1.0.2:
     resolution: {integrity: sha512-fUs4B4L+mlt8/XAtSOGMUO1TXmAelItBPtJG7CyHJfYTdDjwisntGO2JQz7oUsatOY9o68+57eziUVNw/mRHmA==}
 
-  hash-sum@2.0.0:
-    resolution: {integrity: sha512-WdZTbAByD+pHfl/g9QSsBIIwy8IT+EsPiKDs0KNX+zSHhdDLFKdZu0BQHljvO+0QI/BasbMSUa8wYNCZTvhslg==}
-
   hash.js@1.1.7:
     resolution: {integrity: sha512-taOaskGt4z4SOANNseOviYDvjEJinIkRgmp7LbKP2YTTmVxWBl87s/uzK9r+44BclBSp2X7K1hqeNfz9JbBeXA==}
 
@@ -5902,11 +5901,11 @@ packages:
   serialize-javascript@1.9.1:
     resolution: {integrity: sha512-0Vb/54WJ6k5v8sSWN09S0ora+Hnr+cX40r9F170nT+mSkaxltoE/7R3OrIdBSUv1OoiobH1QoWQbCnAO+e8J1A==}
 
+  serialize-javascript@3.1.0:
+    resolution: {integrity: sha512-JIJT1DGiWmIKhzRsG91aS6Ze4sFUrYbltlkg2onR5OrnNM02Kl/hnY/T4FN2omvyeBbQmMJv+K4cPOpGzOTFBg==}
+
   serialize-javascript@4.0.0:
     resolution: {integrity: sha512-GaNA54380uFefWghODBWEGisLZFj00nS5ACs6yHa9nLqlLpVLO8ChDGeKRjZnV4Nh4n0Qi7nhYZD/9fCPzEqkw==}
-
-  serialize-javascript@6.0.2:
-    resolution: {integrity: sha512-Saa1xPByTTq2gdeFZYLLo+RFE35NHZkAbqZeWNd3BpzppeVisAqpDjcp8dyf6uIvEqJRd46jemmyA4iFIeVk8g==}
 
   serve-index@1.9.2:
     resolution: {integrity: sha512-KDj11HScOaLmrPxl70KYNW1PksP4Nb/CLL2yvC+Qd2kHMPEEpfc4Re2e4FOay+bC/+XQl/7zAcWON3JVo5v3KQ==}
@@ -6744,8 +6743,8 @@ packages:
     peerDependencies:
       vue: ^2
 
-  vue-server-renderer@2.7.16:
-    resolution: {integrity: sha512-U7GgR4rYmHmbs3Z2gqsasfk7JNuTsy/xrR5EMMGRLkjN8+ryDlqQq6Uu3DcmbCATAei814YOxyl0eq2HNqgXyQ==}
+  vue-server-renderer@2.6.14:
+    resolution: {integrity: sha512-HifYRa/LW7cKywg9gd4ZtvtRuBlstQBao5ZCWlg40fyB4OPoGfEXAzxb0emSLv4pBDOHYx0UjpqvxpiQFEuoLA==}
 
   vue-style-loader@4.1.3:
     resolution: {integrity: sha512-sFuh0xfbtpRlKfm39ss/ikqs9AbKCoXZBpHeVZ8Tx650o0k0q/YCM7FRvigtxpACezfq6af+a7JeqVTWvncqDg==}
@@ -11544,8 +11543,6 @@ snapshots:
 
   hash-sum@1.0.2: {}
 
-  hash-sum@2.0.0: {}
-
   hash.js@1.1.7:
     dependencies:
       inherits: 2.0.4
@@ -14059,11 +14056,11 @@ snapshots:
 
   serialize-javascript@1.9.1: {}
 
-  serialize-javascript@4.0.0:
+  serialize-javascript@3.1.0:
     dependencies:
       randombytes: 2.1.0
 
-  serialize-javascript@6.0.2:
+  serialize-javascript@4.0.0:
     dependencies:
       randombytes: 2.1.0
 
@@ -15159,15 +15156,15 @@ snapshots:
     dependencies:
       vue: 2.6.14
 
-  vue-server-renderer@2.7.16:
+  vue-server-renderer@2.6.14:
     dependencies:
-      chalk: 4.1.2
-      hash-sum: 2.0.0
+      chalk: 1.1.3
+      hash-sum: 1.0.2
       he: 1.2.0
       lodash.template: 4.18.1
       lodash.uniq: 4.5.0
       resolve: 1.22.14
-      serialize-javascript: 6.0.2
+      serialize-javascript: 3.1.0
       source-map: 0.5.6
 
   vue-style-loader@4.1.3:
@@ -15252,7 +15249,7 @@ snapshots:
       vue: 2.6.14
       vue-loader: 15.9.8(cache-loader@1.2.5(webpack@4.46.0(supports-color@6.1.0)))(css-loader@0.28.11)(hogan.js@3.0.2)(lodash@4.17.21)(vue-template-compiler@2.6.14)(webpack@4.46.0(supports-color@6.1.0))
       vue-router: 3.6.5(vue@2.6.14)
-      vue-server-renderer: 2.7.16
+      vue-server-renderer: 2.6.14
       vue-template-compiler: 2.6.14
       vuepress-html-webpack-plugin: 3.2.0(webpack@4.46.0(supports-color@6.1.0))
       webpack: 4.46.0(supports-color@6.1.0)
