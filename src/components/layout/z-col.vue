@@ -67,61 +67,63 @@ export default {
 }
 </script>
 <style lang="scss">
+@use "sass:math";
+
 @for $i from 1 through 12 {
   .col-#{$i} {
-    width: (1/12 * $i * 100%)
+    width: math.div($i, 12) * 100%
   }
   .offset-#{$i} {
-    margin-left: (1/12 * $i * 100%)
+    margin-left: math.div($i, 12) * 100%
   }
 }
 @media (max-width: 576px) {
   @for $i from 1 through 12 {
     .col-xs-#{$i} {
-      width: (1/12 * $i * 100%)
+      width: math.div($i, 12) * 100%
     }
     .offset-xs-#{$i} {
-    margin-left: (1/12 * $i * 100%)
+    margin-left: math.div($i, 12) * 100%
     }
   }
 } 
 @media (min-width: 576px) and (max-width: 768px) {
   @for $i from 1 through 12 {
     .col-sm-#{$i} {
-      width: (1/12 * $i * 100%)
+      width: math.div($i, 12) * 100%
     }
     .offset-sm-#{$i} {
-    margin-left: (1/12 * $i * 100%)
+    margin-left: math.div($i, 12) * 100%
     }
   }
 } 
 @media (min-width: 768px) and (max-width: 992px) {
   @for $i from 1 through 12 {
     .col-md-#{$i} {
-      width: (1/12 * $i * 100%)
+      width: math.div($i, 12) * 100%
     }
     .offset-md-#{$i} {
-    margin-left: (1/12 * $i * 100%)
+    margin-left: math.div($i, 12) * 100%
     }
   }
 } 
 @media (min-width: 992px) and (max-width: 1200px) {
   @for $i from 1 through 12 {
     .col-lg-#{$i} {
-      width: (1/12 * $i * 100%)
+      width: math.div($i, 12) * 100%
     }
     .offset-lg-#{$i} {
-    margin-left: (1/12 * $i * 100%)
+    margin-left: math.div($i, 12) * 100%
     }
   }
 } 
 @media (min-width: 1200px) {
   @for $i from 1 through 12 {
     .col-xl-#{$i} {
-      width: (1/12 * $i * 100%)
+      width: math.div($i, 12) * 100%
     }
     .offset-xl-#{$i} {
-    margin-left: (1/12 * $i * 100%)
+    margin-left: math.div($i, 12) * 100%
     }
   }
 } 

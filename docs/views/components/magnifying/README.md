@@ -27,10 +27,10 @@ export default {
 
 ## 引入
 
-`z-magnifying` **没有全局注册，也没有从包入口导出**；即使手动引入也只能渲染出一句占位文本：
+`z-magnifying` **没有全局注册**；即使按需引入也只能渲染出一句占位文本：
 
 ```js
-import zMagnifying from 'zheng-ui/src/components/z-magnifying'
+import { zMagnifying } from 'zheng-ui'
 ```
 
 ## Attributes / Events / Slots

@@ -37,15 +37,15 @@ export default {
   methods:{
     initData(){
       var arr = [];
-      for(var i=0;i<this.value2;i++){
-        var obj = {
+      for(let i=0;i<this.value2;i++){
+        let obj = {
           value: 1,
           originValue: 1,
         }
         arr.push(obj);
       }
-      for(var i=0;i<this.max-this.value2;i++){
-        var obj = {
+      for(let i=0;i<this.max-this.value2;i++){
+        let obj = {
           value: 0,
           originValue: 0,
         }

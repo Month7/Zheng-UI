@@ -12,11 +12,12 @@ title: 'Cascader 级联选择器'
 
 ## 引入
 
-通过 `Vue.use(zhengUI)` 全局注册后直接使用 `<z-cascader>`（`z-cascader-item` 已一并注册）。注意该组件**没有**从包入口导出，按需引入要走源码路径：
+通过 `Vue.use(zhengUI)` 全局注册后直接使用 `<z-cascader>`（`z-cascader-item` 已一并注册）；按需引入：
 
 ```js
-import zCascader from 'zheng-ui/src/components/z-cascader'
+import { zCascader, zCascaderItem } from 'zheng-ui'
 Vue.component('z-cascader', zCascader)
+Vue.component('z-cascader-item', zCascaderItem)
 ```
 
 ## 基础用法

@@ -12,11 +12,10 @@ title: 'Steps 步骤条'
 
 ## 引入
 
-`z-steps` 和 `z-step` **都没有全局注册，也没有从包入口导出**，必须手动引入：
+`z-steps` 和 `z-step` **都没有全局注册**，需要按需引入并手动注册：
 
 ```js
-import zSteps from 'zheng-ui/src/components/z-steps'
-import zStep from 'zheng-ui/src/components/z-step'
+import { zSteps, zStep } from 'zheng-ui'
 
 export default {
   components: { zSteps, zStep }

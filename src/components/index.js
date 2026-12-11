@@ -16,6 +16,14 @@ import zCascader from './z-cascader'
 import zCascaderItem from './z-cascader-item'
 import zRow from './layout/z-row'
 import zCol from './layout/z-col'
+import zTabHead from './z-tab/z-tab-head'
+import zTabItem from './z-tab/z-tab-item'
+import zTabBody from './z-tab/z-tab-body'
+import zTabPanel from './z-tab/z-tab-panel'
+import zSteps from './z-steps'
+import zStep from './z-step'
+import zCard from './z-card'
+import zMagnifying from './z-magnifying'
 
 
 
@@ -69,6 +77,36 @@ const install = function (vue) {
   Object.keys(Components).forEach(name => {
     vue.component(name,Components[name])
   })
+}
+
+// 命名导出，供按需引入：import { zButton } from 'zheng-ui'
+export {
+  install,
+  zButton,
+  zCarousel,
+  zCarouselItem,
+  zCascader,
+  zCascaderItem,
+  zDatetimepicker,
+  zInfinitescroll,
+  zRate,
+  zTab,
+  zTabHead,
+  zTabItem,
+  zTabBody,
+  zTabPanel,
+  zBacktop,
+  zProgress,
+  zRow,
+  zCol,
+  zSelect,
+  zSelectOption,
+  zSteps,
+  zStep,
+  zCard,
+  zMagnifying,
+  zToast,
+  zModal
 }
 
 export default {

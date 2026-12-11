@@ -3,8 +3,8 @@
     <input type="text" class="date-input" v-model="dateValue" @click="showPanel">
     <div class="panel" v-show="panelShow" @click="prevent">
       <div class="panel-header">
-        <span class="panel-arrow" @click="previousYear"><<</span>
-        <span class="panel-arrow" @click="previousMonth"><</span>
+        <span class="panel-arrow" @click="previousYear">&lt;&lt;</span>
+        <span class="panel-arrow" @click="previousMonth">&lt;</span>
         {{curYear}}年 {{curMonth}}月
         <span class="panel-arrow" @click="nextMonth">></span>
         <span class="panel-arrow" @click="nextYear">>></span>
@@ -68,23 +68,23 @@ export default {
       var arr = [];
       var previousMonthDay = new Date(this.curYear, this.curMonth-1,0).getDate();
       var startDay = previousMonthDay - firstDay;
-      for(var i=1;i<=firstDay;i++){
-        var obj = {
+      for(let i=1;i<=firstDay;i++){
+        let obj = {
           day: ++startDay,
           month: this.curMonth-1
         }
         arr.push(obj);
       }
       var curMonthDay = new Date(this.curYear,this.curMonth,0).getDate();
-      for(var i=1;i<=curMonthDay;i++){
-        var obj = {
+      for(let i=1;i<=curMonthDay;i++){
+        let obj = {
           day: i,
           month: this.curMonth
         }
         arr.push(obj);
       }
-      for(var i=1;i<=(42-(curMonthDay+firstDay));i++){
-        var obj = {
+      for(let i=1;i<=(42-(curMonthDay+firstDay));i++){
+        let obj = {
           day: i,
           month: this.curMonth+1
         }

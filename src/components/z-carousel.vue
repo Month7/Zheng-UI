@@ -59,7 +59,6 @@ export default {
       var index = this.currentIndex - 1;
       
       if(index < 0) index = 0;
-      console.log(index)
       this.changeIndex(index)  
     },
     goNext () {

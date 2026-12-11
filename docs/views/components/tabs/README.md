@@ -12,14 +12,10 @@ title: 'Tabs 标签面板'
 
 ## 引入
 
-`Vue.use(zhengUI)` **只全局注册了 `z-tab`**，其余 4 个子组件必须手动引入：
+`Vue.use(zhengUI)` **只全局注册了 `z-tab`**，其余 4 个子组件需要按需引入：
 
 ```js
-import zTab from 'zheng-ui/src/components/z-tab/z-tab'
-import zTabHead from 'zheng-ui/src/components/z-tab/z-tab-head'
-import zTabItem from 'zheng-ui/src/components/z-tab/z-tab-item'
-import zTabBody from 'zheng-ui/src/components/z-tab/z-tab-body'
-import zTabPanel from 'zheng-ui/src/components/z-tab/z-tab-panel'
+import { zTab, zTabHead, zTabItem, zTabBody, zTabPanel } from 'zheng-ui'
 
 export default {
   components: { zTab, zTabHead, zTabItem, zTabBody, zTabPanel }

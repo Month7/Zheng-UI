@@ -20,7 +20,7 @@ import zhengUI from 'zheng-ui'
 Vue.use(zhengUI)
 ```
 
-`z-modal` 组件本身**没有全局注册、也没有从包入口导出**，只能通过 `$modal` 使用。
+`z-modal` 组件本身**没有全局注册**，推荐通过 `$modal` 使用；也可以 `import { zModal } from 'zheng-ui'` 按需引入，但需要自行处理挂载与关闭。
 
 ## 基础用法
 
