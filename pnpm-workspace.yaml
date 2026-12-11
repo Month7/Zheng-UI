@@ -1,0 +1,15 @@
+# pnpm 从 pnpm-workspace.yaml 读取配置（.npmrc 与 package.json 的 pnpm 字段在 pnpm 12 下不生效）
+# 老工具链（@vue/cli-service 3、vuepress 0.14）按包名从项目根目录解析 babel-loader、eslint-loader、
+# vue-style-loader 等加载器，需要把依赖提升到顶层 node_modules
+shamefullyHoist: true
+
+# pnpm 12 默认不执行依赖的安装脚本，且 strictDepBuilds 默认为 true，未审核的脚本会导致安装报
+# ERR_PNPM_IGNORED_BUILDS。以下脚本本项目都不需要，统一显式拒绝：
+# @parcel/watcher（有预编译包时才需要源码编译）、yorkie（安装 git hooks）、其余仅打印提示信息
+allowBuilds:
+  '@parcel/watcher': false
+  core-js: false
+  ejs: false
+  es5-ext: false
+  highlight.js: false
+  yorkie: false

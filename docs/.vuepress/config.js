@@ -3,6 +3,10 @@ module.exports = {
   description: '基于vue2.0的UI组件库',
 
   base: '',
+  // 明确指定使用 dart-sass，避免 sass-loader 误用残留的 node-sass（Node 20 下无法编译）
+  scss: {
+    implementation: require('sass')
+  },
   markdown: {
     
   },
